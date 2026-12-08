@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Yivic Grid System Demo</title>
+
+    <link rel="stylesheet" href="./public-assets/dist/css/main.css">
+
+    <style>
+        /* Demo styles */
+        body {
+            margin: 0;
+            padding: 24px 0 48px;
+            background: #f4f6f9;
+            color: #202938;
+            font: 16px/1.5 system-ui, sans-serif;
+        }
+
+        .demo-shell {
+            width: min(100% - 32px, 1320px);
+            margin-inline: auto;
+        }
+
+        .demo-section {
+            margin-block: 28px;
+            padding: 24px;
+            background: #fff;
+            border: 1px solid #e3e8ef;
+            border-radius: 14px;
+        }
+
+        .demo-section h2 {
+            margin: 0 0 8px;
+            font-size: 1.3rem;
+        }
+
+        .demo-note {
+            margin: 0 0 18px;
+            color: #687386;
+        }
+
+        .demo-cell {
+            display: grid;
+            min-height: 76px;
+            place-items: center;
+            padding: 12px;
+            border: 1px dashed #8ca3bd;
+            border-radius: 8px;
+            background: #eaf2fc;
+            color: #23476f;
+            font-weight: 650;
+            text-align: center;
+        }
+
+        .demo-label {
+            display: inline-block;
+            margin-bottom: 12px;
+            padding: 4px 9px;
+            border-radius: 6px;
+            background: #edf0f5;
+            color: #596579;
+            font-size: 0.8rem;
+        }
+
+        .demo-section code {
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="demo-shell">
+        <h1>Yivic Grid System Demo</h1>
+
+        <p>
+            Resize the browser to inspect the grid classes.
+            This page uses your compiled <code>main.css</code>.
+        </p>
+
+        <!-- 1. Equal columns -->
+        <section class="demo-section">
+            <h2>1. Equal columns: <code>.col</code></h2>
+
+            <p class="demo-note">
+                Four flexible columns share the available row width.
+            </p>
+
+            <div class="row g-3">
+                <div class="col">
+                    <div class="demo-cell">Column 1</div>
+                </div>
+
+                <div class="col">
+                    <div class="demo-cell">Column 2</div>
+                </div>
+
+                <div class="col">
+                    <div class="demo-cell">Column 3</div>
+                </div>
+
+                <div class="col">
+                    <div class="demo-cell">Column 4</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Fixed columns -->
+        <section class="demo-section">
+            <h2>2. Fixed columns: <code>.col-3</code></h2>
+
+            <p class="demo-note">
+                Each item occupies 25% of the row.
+                Items wrap when there is not enough space.
+            </p>
+
+            <div class="row g-3">
+                <div class="col-3">
+                    <div class="demo-cell">col-3 · 1</div>
+                </div>
+
+                <div class="col-3">
+                    <div class="demo-cell">col-3 · 2</div>
+                </div>
+
+                <div class="col-3">
+                    <div class="demo-cell">col-3 · 3</div>
+                </div>
+
+                <div class="col-3">
+                    <div class="demo-cell">col-3 · 4</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Partial-width columns -->
+        <section class="demo-section">
+            <h2>3. Partial-width columns: <code>.col-5</code></h2>
+
+            <p class="demo-note">
+                Each item occupies 5/12 of the row.
+                Two items fit per row; following items wrap.
+            </p>
+
+            <div class="row g-3">
+                <div class="col-5">
+                    <div class="demo-cell">col-5 · A</div>
+                </div>
+
+                <div class="col-5">
+                    <div class="demo-cell">col-5 · B</div>
+                </div>
+
+                <div class="col-5">
+                    <div class="demo-cell">col-5 · C</div>
+                </div>
+
+                <div class="col-5">
+                    <div class="demo-cell">col-5 · D</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Row-controlled columns -->
+        <section class="demo-section">
+            <h2>4. Row-controlled columns: <code>.row-cols-*</code></h2>
+
+            <p class="demo-note">
+                One column by default, three from md, and five from xl.
+            </p>
+
+            <div class="row row-cols-1 row-cols-md-3 row-cols-xl-5 g-3">
+                <div class="col"><div class="demo-cell">Item 1</div></div>
+                <div class="col"><div class="demo-cell">Item 2</div></div>
+                <div class="col"><div class="demo-cell">Item 3</div></div>
+                <div class="col"><div class="demo-cell">Item 4</div></div>
+                <div class="col"><div class="demo-cell">Item 5</div></div>
+                <div class="col"><div class="demo-cell">Item 6</div></div>
+                <div class="col"><div class="demo-cell">Item 7</div></div>
+                <div class="col"><div class="demo-cell">Item 8</div></div>
+                <div class="col"><div class="demo-cell">Item 9</div></div>
+                <div class="col"><div class="demo-cell">Item 10</div></div>
+            </div>
+        </section>
+
+        <!-- 5. Responsive grid -->
+        <section class="demo-section">
+            <h2>5. Responsive grid</h2>
+
+            <p class="demo-note">
+                One column on mobile, two from sm, and five from xl.
+            </p>
+
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-5 g-3">
+                <div class="col"><div class="demo-cell">Item 1</div></div>
+                <div class="col"><div class="demo-cell">Item 2</div></div>
+                <div class="col"><div class="demo-cell">Item 3</div></div>
+                <div class="col"><div class="demo-cell">Item 4</div></div>
+                <div class="col"><div class="demo-cell">Item 5</div></div>
+            </div>
+        </section>
+
+        <!-- 6. Offset utilities -->
+        <section class="demo-section">
+            <h2>6. Offset utilities</h2>
+
+            <p class="demo-note">
+                Test the margin-left offsets against the 12-column grid.
+            </p>
+
+            <div class="row g-3">
+                <div class="col-3">
+                    <div class="demo-cell">col-3</div>
+                </div>
+
+                <div class="col-3 offset-3">
+                    <div class="demo-cell">col-3 offset-3</div>
+                </div>
+
+                <div class="col-4 offset-2">
+                    <div class="demo-cell">col-4 offset-2</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Gutters -->
+        <section class="demo-section">
+            <h2>7. Gutters</h2>
+
+            <p class="demo-note">
+                Compare zero gutter with horizontal and vertical gutter utilities.
+            </p>
+
+            <span class="demo-label"><code>.g-0</code></span>
+
+            <div class="row g-0">
+                <div class="col-6">
+                    <div class="demo-cell">No gutter A</div>
+                </div>
+
+                <div class="col-6">
+                    <div class="demo-cell">No gutter B</div>
+                </div>
+            </div>
+
+            <br>
+
+            <span class="demo-label"><code>.gx-4 .gy-2</code></span>
+
+            <div class="row gx-4 gy-2">
+                <div class="col-6">
+                    <div class="demo-cell">Gutter A</div>
+                </div>
+
+                <div class="col-6">
+                    <div class="demo-cell">Gutter B</div>
+                </div>
+
+                <div class="col-6">
+                    <div class="demo-cell">Gutter C</div>
+                </div>
+
+                <div class="col-6">
+                    <div class="demo-cell">Gutter D</div>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
