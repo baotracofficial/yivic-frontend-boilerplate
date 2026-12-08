@@ -1,0 +1,33 @@
+$grid-breakpoints: (
+	sm: 576px,
+	md: 768px,
+	lg: 992px,
+	xl: 1200px,
+	xxl: 1400px,
+);
+
+/// Apply styles from the specified breakpoint and above.
+@mixin screen-up($key) {
+	$breakpoint: map-get($grid-breakpoints, $key);
+
+	@if ($breakpoint) {
+		@media (min-width: $breakpoint) {
+			@content;
+		}
+	} @else {
+		@error 'The value "#{$key}" is not in breakpoints list.';
+	}
+}
+
+/// Apply styles below the specified breakpoint.
+@mixin screen-down($key) {
+	$breakpoint: map-get($grid-breakpoints, $key);
+
+	@if ($breakpoint) {
+		@media (max-width: ($breakpoint - 0.02px)) {
+			@content;
+		}
+	} @else {
+		@error 'The value "#{$key}" is not in breakpoints list.';
+	}
+}

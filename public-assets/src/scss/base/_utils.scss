@@ -1,0 +1,34 @@
+$breakpoints: (
+	sm: 576px,
+	md: 768px,
+	lg: 992px,
+	xl: 1200px,
+	xxl: 1400px,
+);
+
+$display-values: block, flex, grid, none;
+
+// Generate display utility classes.
+@mixin make-display($breakpoint: null) {
+	$infix: "";
+
+	@if $breakpoint {
+		$infix: "-#{$breakpoint}";
+	}
+
+	@each $display in $display-values {
+		.d#{$infix}-#{$display} {
+			display: $display !important;
+		}
+	}
+}
+
+// Default: mobile.
+@include make-display();
+
+// Responsive: tablet and desktop.
+@each $breakpoint, $dimension in $breakpoints {
+	@media (min-width: $dimension) {
+		@include make-display($breakpoint);
+	}
+}
