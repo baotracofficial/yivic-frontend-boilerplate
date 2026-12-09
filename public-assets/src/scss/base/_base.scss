@@ -15,10 +15,16 @@ html {
 }
 
 body {
-	font-size: 1.6rem;
-	font-family: Lato, sans-serif;
-	color: var(--text-color);
-	background: var(--body-bg);
+	margin: 0;
+	font-family: var(--yivic-font-body), sans-serif;
+	font-size: var(--yivic-fs-base);
+	font-weight: var(--yivic-fw-body);
+	line-height: var(--yivic-lh-base);
+	color: var(--yivic-color-text);
+	text-rendering: optimizeLegibility;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	background-color: var(--yivic-color-bg);
 }
 
 a {

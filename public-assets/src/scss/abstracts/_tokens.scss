@@ -1,0 +1,97 @@
+:root {
+	/* ========================================
+	   Typography
+	======================================== */
+
+	--yivic-font-body: "Google Sans Flex", system-ui, "Segoe UI", Roboto, Helvetica, Arial,
+	"Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+	--yivic-font-heading: "Space Grotesk", system-ui, "Segoe UI", Roboto, Helvetica, Arial,
+	"Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+	--yivic-font-mono: ui-monospace, monospace;
+
+	--yivic-fs-base: 1rem;
+	--yivic-lh-base: 1.6;
+
+	--yivic-fw-body: 400;
+	--yivic-fw-medium: 500;
+	--yivic-fw-semibold: 600;
+	--yivic-fw-heading: 700;
+
+	--yivic-fs-h1: clamp(2rem, 1.413rem + 2.6087vw, 3.5rem);
+	--yivic-fs-h2: clamp(1.75rem, 1.4565rem + 1.3043vw, 2.5rem);
+	--yivic-fs-h3: clamp(1.5rem, 1.3043rem + 0.8696vw, 2rem);
+	--yivic-fs-h4: clamp(1.375rem, 1.3261rem + 0.2174vw, 1.5rem);
+	--yivic-fs-h5: clamp(1.125rem, 1.0761rem + 0.2174vw, 1.25rem);
+	--yivic-fs-h6: 1rem;
+
+
+	/* ========================================
+	   Spacing
+	======================================== */
+
+	--yivic-space-xs: 4px;
+	--yivic-space-sm: 8px;
+	--yivic-space-md: 16px;
+	--yivic-space-lg: 24px;
+	--yivic-space-xl: 32px;
+	--yivic-space-2xl: 48px;
+	--yivic-space-3xl: 64px;
+	--yivic-space-4xl: 96px;
+
+
+	/* ========================================
+	   Layout
+	======================================== */
+
+	--yivic-container: 100%;
+	--yivic-container-pad: 24px;
+
+	/* ========================================
+	   Grid
+	======================================== */
+
+	--yivic-grid-columns: 12;
+	--yivic-grid-gutter: 30px;
+
+	/* ========================================
+	   Section spacing
+	======================================== */
+
+	--yivic-section-sm: 48px;
+	--yivic-section-md: 80px;
+	--yivic-section-lg: 112px;
+	--yivic-section-xl: 144px;
+
+	/* ========================================
+	   Border radius
+	======================================== */
+
+	--yivic-radius-sm: 4px;
+	--yivic-radius-md: 8px;
+	--yivic-radius-lg: 16px;
+
+	/* ========================================
+	   Buttons
+	======================================== */
+
+	--yivic-btn-py: 12px;
+	--yivic-btn-px: 20px;
+	--yivic-btn-radius: var(--yivic-radius-sm);
+	--yivic-btn-fw: var(--yivic-fw-medium);
+
+
+	/* ========================================
+	   Header
+	======================================== */
+
+	--yivic-header-height: 76px;
+	--yivic-admin-bar: var(--wp-admin--admin-bar--height, 0px);
+
+	/* ========================================
+	   Logo
+	======================================== */
+
+	--yivic-logo-width: 160px;
+
+	scroll-padding-top: var(--yivic-admin-bar);
+}
