@@ -32,7 +32,7 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
-		gap: var(--yivic-space-md) var(--yivic-space-xl);
+		gap: var(--yivic-space-xs) var(--yivic-space-xl);
 		min-height: var(--yivic-header-height);
 	}
 
@@ -45,6 +45,7 @@
 		flex: none;
 		align-items: center;
 		color: inherit;
+		min-height: var(--yivic-header-height);
 	}
 
 	&__logo {
@@ -76,7 +77,7 @@
 
 	&__nav-list {
 		margin: 0;
-		padding-block: 25px;
+		padding-block: 10px 30px;
 		list-style: none;
 		text-align: left;
 	}
