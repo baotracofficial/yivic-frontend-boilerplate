@@ -1,6 +1,22 @@
-@use "../abstracts";
 
 html {
-	--text-color: #1a162e;
-	--body-bg: #f6f6f6;
+	/* Brand */
+	--yivic-color-primary: #26a653;
+
+	/* Text */
+	--yivic-color-text: #0e1a12;
+	--yivic-color-text-muted: #4f5e55;
+	--yivic-color-heading: #0e1a12;
+
+	/* Background */
+	--yivic-color-bg: #f4f6f3;
+
+	/* Border */
+	--yivic-color-border: #e4e8e1;
+
+	/* Header */
+	--yivic-header-bg: var(--yivic-color-bg);
+	--yivic-header-text: var(--yivic-color-text);
+	--yivic-header-link: var(--yivic-color-text-muted);
+	--yivic-header-link-hover: var(--yivic-color-primary);
 }

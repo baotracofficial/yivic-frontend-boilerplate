@@ -1,5 +1,352 @@
 @use "../abstracts";
 
-.header {
-	background: var(--header-bg-color);
+/* ==========================================================================
+   Site Header
+   ========================================================================== */
+
+.site-header {
+	--yivic-header-fg: var(--yivic-header-text);
+	--yivic-header-nav: var(--yivic-header-link);
+	--yivic-header-nav-hover: var(
+		--yivic-header-link-hover,
+		var(--yivic-color-primary)
+	);
+
+	position: relative;
+	z-index: 100;
+	border-bottom: 1px solid var(--yivic-color-border);
+	background: var(--yivic-header-bg);
+	color: var(--yivic-header-fg);
+	transition:
+		background-color 0.2s ease,
+		box-shadow 0.2s ease,
+		color 0.2s ease;
+
+	/* ----------------------------------------------------------------------
+	   Header bar
+	   ---------------------------------------------------------------------- */
+
+	&__bar {
+		position: relative;
+		z-index: 1;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--yivic-space-md) var(--yivic-space-xl);
+		min-height: var(--yivic-header-height);
+	}
+
+	/* ----------------------------------------------------------------------
+	   Brand & logo
+	   ---------------------------------------------------------------------- */
+
+	&__brand {
+		display: inline-flex;
+		flex: none;
+		align-items: center;
+		color: inherit;
+	}
+
+	&__logo {
+		display: block;
+		width: var(--yivic-logo-width);
+		max-height: calc(var(--yivic-header-height) - var(--yivic-space-md));
+		object-fit: contain;
+		object-position: left center;
+	}
+
+	/* ----------------------------------------------------------------------
+	   Header actions
+	   ---------------------------------------------------------------------- */
+
+	&__actions {
+		display: flex;
+		align-items: center;
+		gap: var(--yivic-space-md);
+		margin-inline-start: auto;
+	}
+
+	/* ----------------------------------------------------------------------
+	   Navigation & submenu
+	   ---------------------------------------------------------------------- */
+
+	&__nav {
+		display: none;
+	}
+
+	&__nav-list {
+		margin: 0;
+		padding-block: 25px;
+		list-style: none;
+		text-align: left;
+	}
+
+	&__nav-link,
+	&__submenu-link {
+		display: block;
+		padding-block: var(--yivic-space-sm);
+		color: var(--yivic-header-nav);
+		font-family: var(--yivic-font-heading), sans-serif;
+		line-height: 1.4;
+		letter-spacing: -0.01em;
+		transition: color 0.2s ease;
+
+		&:hover,
+		&:focus-visible {
+			color: var(--yivic-header-nav-hover);
+		}
+	}
+
+	&__nav-item {
+		> .site-header__nav-link {
+			font-size: 2.4rem;
+			font-weight: var(--yivic-fw-heading);
+		}
+
+		&--has-children {
+			display: grid;
+			grid-template-columns: 1fr auto;
+			grid-template-rows: auto 0fr;
+			align-content: start;
+			align-items: center;
+			transition: grid-template-rows 0.25s ease;
+
+			&:has(> .site-header__submenu-toggle[aria-expanded="true"]) {
+				grid-template-rows: auto 1fr;
+			}
+		}
+	}
+
+	&__submenu {
+		grid-column: 1 / -1;
+		align-self: stretch;
+		min-height: 0;
+		margin: 0;
+		padding: 0 0 0 var(--yivic-space-md);
+		overflow: hidden;
+		list-style: none;
+
+		&-link {
+			font-size: 2rem;
+			font-weight: 500;
+		}
+
+		&-toggle {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			width: 44px;
+			height: 44px;
+			margin-inline-end: calc(-1 * var(--yivic-space-sm));
+			padding: 0;
+			border: 0;
+			background: transparent;
+			color: inherit;
+			cursor: pointer;
+
+			&:focus-visible {
+				outline: 2px solid currentColor;
+				outline-offset: 2px;
+			}
+
+			&[aria-expanded="true"] .site-header__submenu-icon {
+				transform: rotate(180deg);
+			}
+		}
+
+		&-icon {
+			width: 20px;
+			height: 20px;
+			transition: transform 0.2s ease;
+		}
+	}
+
+	/* ----------------------------------------------------------------------
+	   Mobile menu toggle
+	   ---------------------------------------------------------------------- */
+
+	&__menu-toggle {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 44px;
+		height: 44px;
+		margin-inline-end: calc(-1 * var(--yivic-space-sm));
+		padding: 0;
+		border: 0;
+		background: transparent;
+		color: inherit;
+		cursor: pointer;
+
+		&:focus-visible {
+			outline: 2px solid currentColor;
+			outline-offset: 2px;
+		}
+
+		&-label {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+			white-space: nowrap;
+		}
+
+		&-bars {
+			position: relative;
+			display: block;
+			width: 24px;
+			height: 2px;
+			border-radius: 2px;
+			transition: background-color 0.2s ease;
+
+			&::before,
+			&::after {
+				position: absolute;
+				left: 0;
+				width: 100%;
+				height: 2px;
+				border-radius: 2px;
+				background: currentColor;
+				content: "";
+				transition: transform 0.2s ease;
+			}
+
+			&::before {
+				transform: translateY(-4px);
+			}
+
+			&::after {
+				transform: translateY(4px);
+			}
+		}
+
+		&[aria-expanded="true"] .site-header__menu-toggle-bars {
+			background: transparent;
+
+			&::before {
+				transform: rotate(45deg);
+			}
+
+			&::after {
+				transform: rotate(-45deg);
+			}
+		}
+	}
+
+	/* ----------------------------------------------------------------------
+	   Modifiers: menu open, sticky, floating, overlay
+	   ---------------------------------------------------------------------- */
+
+	&--menu-open {
+		.site-header__nav {
+			display: block;
+			flex: 0 0 100%;
+		}
+	}
+
+	&--sticky {
+		position: sticky;
+		top: var(--yivic-admin-bar);
+	}
+	&--floating {
+		--yivic-header-glass: color-mix(
+			in srgb,
+			var(--yivic-header-bg) 62%,
+			transparent
+		);
+		--yivic-header-glass-edge: color-mix(
+			in srgb,
+			var(--yivic-color-bg) 65%,
+			transparent
+		);
+		--yivic-header-glass-blur: blur(18px) saturate(170%);
+
+		padding-top: var(--yivic-space-sm);
+		border-bottom-color: transparent;
+		background: transparent;
+		box-shadow: none;
+		pointer-events: none;
+
+		.site-header__bar {
+			--_gutter-half: calc(var(--grid-gutter-x) * 0.5);
+
+			width: calc(100% - 2 * var(--_gutter-half));
+			margin-inline: auto;
+			padding-inline: calc(var(--_gutter-half) - 1px);
+
+			@include abstracts.screen-up(sm) {
+				max-width: calc(540px - 2 * var(--_gutter-half));
+			}
+
+			@include abstracts.screen-up(md) {
+				max-width: calc(720px - 2 * var(--_gutter-half));
+			}
+
+			@include abstracts.screen-up(lg) {
+				max-width: calc(960px - 2 * var(--_gutter-half));
+			}
+
+			@include abstracts.screen-up(xl) {
+				max-width: calc(1140px - 2 * var(--_gutter-half));
+			}
+
+			@include abstracts.screen-up(xxl) {
+				max-width: calc(1320px - 2 * var(--_gutter-half));
+			}
+
+			border: 1px solid var(--yivic-header-glass-edge);
+			border-radius: var(--yivic-radius-lg);
+			background: var(--yivic-header-glass);
+			box-shadow:
+				inset 0 1px 0 var(--yivic-header-glass-edge),
+				0 12px 32px -14px color-mix(
+					in srgb,
+					var(--yivic-color-heading) 30%,
+					transparent
+				);
+			pointer-events: auto;
+			-webkit-backdrop-filter: var(--yivic-header-glass-blur);
+			backdrop-filter: var(--yivic-header-glass-blur);
+		}
+
+		&.site-header--sticky {
+			transition:
+				padding-top 0.25s ease,
+				margin-bottom 0.25s ease;
+
+			.site-header__bar {
+				transition:
+					width 0.25s ease,
+					max-width 0.25s ease,
+					border-radius 0.25s ease,
+					border-color 0.25s ease;
+			}
+
+			&.site-header--scrolled {
+				margin-bottom: var(--yivic-space-sm);
+				padding-top: 0;
+
+				.site-header__bar {
+					width: 100%;
+					max-width: none;
+					padding-inline: max(
+						var(--yivic-container-pad),
+						calc((100% - var(--yivic-container)) / 2)
+					);
+					border-width: 0 0 1px;
+					border-radius: 0;
+				}
+			}
+		}
+	}
+
+	&--overlay {
+		position: absolute;
+		inset: var(--yivic-admin-bar) 0 auto;
+
+		&.site-header--sticky {
+			position: fixed;
+		}
+	}
 }

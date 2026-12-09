@@ -12,7 +12,10 @@ pnpm-debug.log*
 .npm/
 
 # Webpack build output
-/public-assets/dist/
+/public-assets/dist/*
+!/public-assets/dist/.gitignore
+!/public-assets/dist/js/
+!/public-assets/dist/js/main.js
 
 # Sass
 .sass-cache/
