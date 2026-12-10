@@ -25,7 +25,7 @@
     <header class="site-header site-header--sticky site-header--floating site-header--overlay">
         <div class="site-header__bar container">
             <!-- Logo -->
-            <a href="/" class="site-header__brand logo">
+            <a href="./index.html" class="site-header__brand logo">
                 <img
                         src="./public-assets/dist/img/img-yivic-logo.svg"
                         alt="Website logo"
@@ -54,29 +54,22 @@
             >
                 <ul class="site-header__nav-list">
                     <li class="site-header__nav-item">
-                        <a href="./index.html" class="site-header__nav-link" aria-current="page">
-                            Trang chủ
-                        </a>
-                    </li>
-
-                    <li class="site-header__nav-item">
-                        <a href="./" class="site-header__nav-link">
-                            Dịch vụ
+                        <a href="#main-content" class="site-header__nav-link" aria-current="page">
+                            Tổng quan
                         </a>
                     </li>
 
                     <!-- Menu có submenu -->
                     <li class="site-header__nav-item site-header__nav-item--has-children">
-
-                        <a href="./" class="site-header__nav-link">
-                            Tin tức
+                        <a href="#features" class="site-header__nav-link">
+                            Kiến trúc
                         </a>
                         <button
                                 type="button"
                                 class="site-header__submenu-toggle"
                                 aria-expanded="false"
-                                aria-controls="site-header__submenu-news"
-                                aria-label="Mở menu con Tin tức"
+                                aria-controls="site-header__submenu-architecture"
+                                aria-label="Mở menu con Kiến trúc"
                         >
                             <svg
                                     class="site-header__submenu-icon"
@@ -93,41 +86,36 @@
                             </svg>
                         </button>
 
-
                         <!-- Submenu -->
-                        <ul class="site-header__submenu">
+                        <ul class="site-header__submenu" id="site-header__submenu-architecture">
                             <li class="site-header__submenu-item">
-                                <a href="./" class="site-header__submenu-link">
-                                    Sửa laptop
+                                <a href="#features" class="site-header__submenu-link">
+                                    Design Tokens
                                 </a>
                             </li>
-
                             <li class="site-header__submenu-item">
-                                <a href="./" class="site-header__submenu-link">
-                                    Vệ sinh laptop
+                                <a href="#features" class="site-header__submenu-link">
+                                    Mobile-First Grid
                                 </a>
                             </li>
-
+                            <li class="site-header__submenu-item">
+                                <a href="#features" class="site-header__submenu-link">
+                                    Accessible Header
+                                </a>
+                            </li>
                         </ul>
                     </li>
 
                     <li class="site-header__nav-item">
-                        <a href="" class="site-header__nav-link">
-                            Về tôi
-                        </a>
-                    </li>
-
-                    <li class="site-header__nav-item">
-                        <a href="" class="site-header__nav-link">
-                            Liên hệ
+                        <a href="#typography" class="site-header__nav-link">
+                            Kiểm thử cuộn
                         </a>
                     </li>
                 </ul>
             </nav>
-
         </div>
     </header><!-- /END site-header -->
-
+    
     <!-- site-main -->
     <main class="site-main">
         <!-- site-main -->
