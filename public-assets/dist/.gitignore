@@ -1,4 +1,8 @@
 *
 !.gitignore
+!img/
+!img/**
+!favicon/
+!favicon/**
 !js/
 !js/main.js
