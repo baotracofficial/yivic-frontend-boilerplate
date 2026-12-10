@@ -22,7 +22,7 @@
 <div class="site-wrapper">
 
     <!-- site-header -->
-    <header class="site-header site-header--sticky site-header--floating site-header--overlay site-header--menu-open">
+    <header class="site-header site-header--sticky site-header--floating site-header--overlay">
         <div class="site-header__bar container">
             <!-- Logo -->
             <a href="/" class="site-header__brand logo">
@@ -35,7 +35,12 @@
 
             <!-- Burger menu -->
             <div class="site-header__actions">
-                <button type="button" class="site-header__menu-toggle" aria-expanded="true">
+                <button
+                        type="button"
+                        class="site-header__menu-toggle"
+                        aria-expanded="false"
+                        aria-controls="site-header__mobile-menu"
+                >
                     <span class="site-header__menu-toggle-bars" aria-hidden="true"></span>
                     <span class="site-header__menu-toggle-label">Menu</span>
                 </button>
@@ -124,153 +129,143 @@
     </header><!-- /END site-header -->
 
     <!-- site-main -->
-    <main class="site-main" style="font-size: 2.6rem; line-height: 1.6; text-align: justify">
-        <div class="container">
-            <h2>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nulla!</h2>
-            <p>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aperiam architecto,
-                dolorem eveniet magnam molestiae molestias officia porro quam tempora veritatis?
-            </p>
-            <p>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aperiam architecto,
-                dolorem eveniet magnam molestiae molestias officia porro quam tempora veritatis?
-            </p>
-            <p>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aperiam architecto,
-                dolorem eveniet magnam molestiae molestias officia porro quam tempora veritatis?
-            </p>
-            <p>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aperiam architecto,
-                dolorem eveniet magnam molestiae molestias officia porro quam tempora veritatis?
-            </p>
+    <main class="site-main">
+        <!-- site-main -->
+        <main class="site-main" id="main-content">
+            <!-- Hero Section -->
+            <section
+                    class="hero-demo"
+                    style="padding-block: calc(var(--yivic-header-height) + var(--yivic-section-lg)) var(--yivic-section-lg);"
+            >
+                <div class="container">
+                    <div class="row">
+                        <div class="col-12 col-lg-8">
+                            <p
+                                    style="margin-bottom: var(--yivic-space-sm); color: var(--yivic-color-primary); font-family: var(--yivic-font-mono); font-size: 1.4rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;"
+                            >
+                                Yivic Frontend Boilerplate
+                            </p>
+                            <h1
+                                    style="margin-bottom: var(--yivic-space-md); color: var(--yivic-color-heading); font-family: var(--yivic-font-heading), sans-serif; font-size: calc(var(--yivic-fs-h1) * 1.6); font-weight: var(--yivic-fw-heading); line-height: 1.15; letter-spacing: -0.02em;"
+                            >
+                                Kiến trúc SCSS 7-1 chuẩn hóa & Hệ thống Design Tokens hiện đại
+                            </h1>
+                            <p
+                                    style="margin-bottom: var(--yivic-space-xl); color: var(--yivic-color-text-muted); font-size: 1.8rem; line-height: 1.65;"
+                            >
+                                Nền tảng khởi tạo giao diện tốc độ cao với CSS Custom Properties, hệ thống lưới 12 cột responsive, header kính mờ đa trạng thái và cấu trúc component dễ mở rộng.
+                            </p>
+                            <div style="display: flex; flex-wrap: wrap; gap: var(--yivic-space-md);">
+                                <a
+                                        href="#features"
+                                        class="btn btn--primary btn--rounded"
+                                        style="background: var(--yivic-color-primary); color: #fff; font-size: 1.6rem;"
+                                >
+                                    Khám phá kiến trúc
+                                </a>
+                                <a
+                                        href="#typography"
+                                        class="btn btn--outline btn--rounded"
+                                        style="font-size: 1.6rem;"
+                                >
+                                    Xem Typography & Grid
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-            <h2>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nulla!</h2>
-            <p>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aperiam architecto,
-                dolorem eveniet magnam molestiae molestias officia porro quam tempora veritatis?
-            </p>
-            <p>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aperiam architecto,
-                dolorem eveniet magnam molestiae molestias officia porro quam tempora veritatis?
-            </p>
-            <h2>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nulla!</h2>
-            <p>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aperiam architecto,
-                dolorem eveniet magnam molestiae molestias officia porro quam tempora veritatis?
-            </p>
-            <p>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aperiam architecto,
-                dolorem eveniet magnam molestiae molestias officia porro quam tempora veritatis?
-            </p>
-            <h2>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nulla!</h2>
-            <p>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aperiam architecto,
-                dolorem eveniet magnam molestiae molestias officia porro quam tempora veritatis?
-            </p>
-            <p>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aperiam architecto,
-                dolorem eveniet magnam molestiae molestias officia porro quam tempora veritatis?
-            </p>
-            <p>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aperiam architecto,
-                dolorem eveniet magnam molestiae molestias officia porro quam tempora veritatis?
-            </p>
-            <p>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aperiam architecto,
-                dolorem eveniet magnam molestiae molestias officia porro quam tempora veritatis?
-            </p>
+            <!-- Features Grid (Test scroll qua header floating) -->
+            <section
+                    id="features"
+                    style="padding-block: var(--yivic-section-md); border-top: 1px solid var(--yivic-color-border);"
+            >
+                <div class="container">
+                    <div style="margin-bottom: var(--yivic-space-2xl);">
+                        <h2
+                                style="margin-bottom: var(--yivic-space-xs); color: var(--yivic-color-heading); font-family: var(--yivic-font-heading), sans-serif; font-size: calc(var(--yivic-fs-h2) * 1.6); font-weight: var(--yivic-fw-heading);"
+                        >
+                            Cấu trúc cốt lõi
+                        </h2>
+                        <p style="color: var(--yivic-color-text-muted); font-size: 1.6rem;">
+                            Cuộn xuống để kiểm tra hiệu ứng chuyển đổi trạng thái của thanh điều hướng floating & sticky.
+                        </p>
+                    </div>
 
-            <h2>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nulla!</h2>
-            <p>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aperiam architecto,
-                dolorem eveniet magnam molestiae molestias officia porro quam tempora veritatis?
-            </p>
-            <p>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aperiam architecto,
-                dolorem eveniet magnam molestiae molestias officia porro quam tempora veritatis?
-            </p>
-            <h2>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nulla!</h2>
-            <p>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aperiam architecto,
-                dolorem eveniet magnam molestiae molestias officia porro quam tempora veritatis?
-            </p>
-            <p>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aperiam architecto,
-                dolorem eveniet magnam molestiae molestias officia porro quam tempora veritatis?
-            </p>
-            <h2>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nulla!</h2>
-            <p>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aperiam architecto,
-                dolorem eveniet magnam molestiae molestias officia porro quam tempora veritatis?
-            </p>
-            <p>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aperiam architecto,
-                dolorem eveniet magnam molestiae molestias officia porro quam tempora veritatis?
-            </p>
-            <p>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aperiam architecto,
-                dolorem eveniet magnam molestiae molestias officia porro quam tempora veritatis?
-            </p>
-            <p>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aperiam architecto,
-                dolorem eveniet magnam molestiae molestias officia porro quam tempora veritatis?
-            </p>
+                    <div class="row g-3">
+                        <div class="col-12 col-md-6 col-lg-4">
+                            <article
+                                    style="height: 100%; padding: var(--yivic-space-lg); border: 1px solid var(--yivic-color-border); border-radius: var(--yivic-radius-lg); background: #fff;"
+                            >
+                                <h3
+                                        style="margin-bottom: var(--yivic-space-sm); color: var(--yivic-color-heading); font-family: var(--yivic-font-heading), sans-serif; font-size: 2rem; font-weight: var(--yivic-fw-heading);"
+                                >
+                                    01. Design Tokens
+                                </h3>
+                                <p style="color: var(--yivic-color-text-muted); font-size: 1.5rem; line-height: 1.6;">
+                                    Toàn bộ khoảng cách, bảng màu, bo góc và cỡ chữ được quản lý tập trung qua biến <code>--yivic-*</code>, sẵn sàng cho Dark Mode và WordPress Theme.
+                                </p>
+                            </article>
+                        </div>
 
-            <h2>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nulla!</h2>
-            <p>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aperiam architecto,
-                dolorem eveniet magnam molestiae molestias officia porro quam tempora veritatis?
-            </p>
-            <p>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aperiam architecto,
-                dolorem eveniet magnam molestiae molestias officia porro quam tempora veritatis?
-            </p>
-            <h2>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nulla!</h2>
-            <p>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aperiam architecto,
-                dolorem eveniet magnam molestiae molestias officia porro quam tempora veritatis?
-            </p>
-            <p>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aperiam architecto,
-                dolorem eveniet magnam molestiae molestias officia porro quam tempora veritatis?
-            </p>
-            <h2>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nulla!</h2>
-            <p>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aperiam architecto,
-                dolorem eveniet magnam molestiae molestias officia porro quam tempora veritatis?
-            </p>
-            <p>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aperiam architecto,
-                dolorem eveniet magnam molestiae molestias officia porro quam tempora veritatis?
-            </p>
-            <p>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aperiam architecto,
-                dolorem eveniet magnam molestiae molestias officia porro quam tempora veritatis?
-            </p>
-            <p>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aperiam architecto,
-                dolorem eveniet magnam molestiae molestias officia porro quam tempora veritatis?
-            </p>
+                        <div class="col-12 col-md-6 col-lg-4">
+                            <article
+                                    style="height: 100%; padding: var(--yivic-space-lg); border: 1px solid var(--yivic-color-border); border-radius: var(--yivic-radius-lg); background: #fff;"
+                            >
+                                <h3
+                                        style="margin-bottom: var(--yivic-space-sm); color: var(--yivic-color-heading); font-family: var(--yivic-font-heading), sans-serif; font-size: 2rem; font-weight: var(--yivic-fw-heading);"
+                                >
+                                    02. Mobile-First Grid
+                                </h3>
+                                <p style="color: var(--yivic-color-text-muted); font-size: 1.5rem; line-height: 1.6;">
+                                    Hệ thống lưới 12 cột linh hoạt với 5 điểm ngắt chuẩn (<code>sm</code>, <code>md</code>, <code>lg</code>, <code>xl</code>, <code>xxl</code>) và mixin <code>screen-up</code> gọn nhẹ.
+                                </p>
+                            </article>
+                        </div>
 
-            <h2>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nulla!</h2>
-            <p>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aperiam architecto,
-                dolorem eveniet magnam molestiae molestias officia porro quam tempora veritatis?
-            </p>
-            <p>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aperiam architecto,
-                dolorem eveniet magnam molestiae molestias officia porro quam tempora veritatis?
-            </p>
-            <h2>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Nulla!</h2>
-            <p>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aperiam architecto,
-                dolorem eveniet magnam molestiae molestias officia porro quam tempora veritatis?
-            </p>
-            <p>
-                Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aperiam architecto,
-                dolorem eveniet magnam molestiae molestias officia porro quam tempora veritatis?
-            </p>
-        </div>
+                        <div class="col-12 col-md-6 col-lg-4">
+                            <article
+                                    style="height: 100%; padding: var(--yivic-space-lg); border: 1px solid var(--yivic-color-border); border-radius: var(--yivic-radius-lg); background: #fff;"
+                            >
+                                <h3
+                                        style="margin-bottom: var(--yivic-space-sm); color: var(--yivic-color-heading); font-family: var(--yivic-font-heading), sans-serif; font-size: 2rem; font-weight: var(--yivic-fw-heading);"
+                                >
+                                    03. Accessible Header
+                                </h3>
+                                <p style="color: var(--yivic-color-text-muted); font-size: 1.5rem; line-height: 1.6;">
+                                    Hỗ trợ đầy đủ thuộc tính ARIA, điều hướng bàn phím <code>:focus-within</code> và chuyển đổi mượt mà giữa mobile drawer với desktop dropdown.
+                                </p>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Long Content Section (Đủ chiều cao để test scroll) -->
+            <section
+                    id="typography"
+                    style="padding-block: var(--yivic-section-md) var(--yivic-section-xl); border-top: 1px solid var(--yivic-color-border);"
+            >
+                <div class="container">
+                    <div class="row">
+                        <div class="col-12 col-lg-8">
+                            <h2
+                                    style="margin-bottom: var(--yivic-space-md); color: var(--yivic-color-heading); font-family: var(--yivic-font-heading), sans-serif; font-size: calc(var(--yivic-fs-h2) * 1.6); font-weight: var(--yivic-fw-heading);"
+                            >
+                                Không gian kiểm thử cuộn trang
+                            </h2>
+                            <p style="margin-bottom: var(--yivic-space-md); font-size: 1.6rem; line-height: 1.75;">
+                                Đoạn nội dung này được bố trí theo chuẩn tỷ lệ đọc tối ưu (khoảng 65–75 ký tự mỗi dòng) nhằm kiểm tra độ tương phản của nền kính mờ <code>backdrop-filter</code> khi nội dung bên dưới trôi qua thanh header.
+                            </p>
+                            <p style="margin-bottom: var(--yivic-space-md); font-size: 1.6rem; line-height: 1.75;">
+                                Khi trạng thái <code>.site-header--scrolled</code> được kích hoạt bằng JavaScript, thanh điều hướng sẽ tự động mở rộng toàn chiều rộng màn hình và chuyển đổi đường viền mượt mà nhờ các thuộc tính transition đã cấu hình sẵn.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main><!-- /END site-main -->
     </main><!-- /END site-main -->
 
     <!-- site-footer -->
