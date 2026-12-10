@@ -57,7 +57,7 @@
 	}
 
 	// ----------------------------------------------------------------------
-	// Navigation & submenu
+	// Navigation & recursive multi-level submenu (Mobile)
 	// ----------------------------------------------------------------------
 
 	&__nav {
@@ -116,6 +116,21 @@
 		overflow: hidden;
 		list-style: none;
 
+		&-item {
+			&--has-children {
+				display: grid;
+				grid-template-columns: 1fr auto;
+				grid-template-rows: auto 0fr;
+				align-content: start;
+				align-items: center;
+				transition: grid-template-rows 0.25s ease;
+
+				&:has(> .site-header__submenu-toggle[aria-expanded="true"]) {
+					grid-template-rows: auto 1fr;
+				}
+			}
+		}
+
 		&-link {
 			font-size: 2rem;
 			font-weight: var(--yivic-fw-medium);
@@ -139,7 +154,7 @@
 				outline-offset: 2px;
 			}
 
-			&[aria-expanded="true"] .site-header__submenu-icon {
+			&[aria-expanded="true"] > .site-header__submenu-icon {
 				transform: rotate(180deg);
 			}
 		}
@@ -328,7 +343,7 @@
 	}
 
 	// ----------------------------------------------------------------------
-	// Desktop Navigation (lg and up: >= 992px)
+	// Desktop Navigation (lg and up: >= 992px) — Recursive multi-level
 	// ----------------------------------------------------------------------
 
 	@include abstracts.screen-up(lg) {
@@ -386,11 +401,11 @@
 					> .site-header__submenu {
 						opacity: 1;
 						visibility: visible;
-						transform: translateY(0);
+						transform: translate(0, 0);
 						pointer-events: auto;
 					}
 
-					.site-header__submenu-icon {
+					> .site-header__submenu-toggle > .site-header__submenu-icon {
 						transform: rotate(180deg);
 					}
 				}
@@ -422,6 +437,36 @@
 				transform 0.2s ease,
 				visibility 0.2s ease;
 
+			&.is-align-end {
+				right: 0;
+				left: auto;
+			}
+
+			&-item {
+				position: relative;
+
+				&--has-children {
+					display: flex;
+					align-items: center;
+					justify-content: space-between;
+					gap: var(--yivic-space-xs);
+
+					&:hover,
+					&:focus-within {
+						> .site-header__submenu {
+							opacity: 1;
+							visibility: visible;
+							transform: translate(0, 0);
+							pointer-events: auto;
+						}
+
+						> .site-header__submenu-toggle > .site-header__submenu-icon {
+							transform: translateX(-2px) rotate(90deg);
+						}
+					}
+				}
+			}
+
 			&-toggle {
 				width: auto;
 				height: auto;
@@ -435,6 +480,7 @@
 			}
 
 			&-link {
+				flex: 1 1 auto;
 				padding: var(--yivic-space-xs) var(--yivic-space-sm);
 				border-radius: var(--yivic-radius-sm);
 				font-size: 1.5rem;
@@ -450,10 +496,33 @@
 					);
 				}
 			}
+
+			// Default level 2+ flyout opens left to prevent clipping near right-aligned nav
+			.site-header__submenu {
+				top: calc(-1 * var(--yivic-space-xs));
+				right: calc(100% + var(--yivic-space-xs));
+				left: auto;
+				transform: translateX(-8px);
+
+				&.is-flyout-right {
+					right: auto;
+					left: calc(100% + var(--yivic-space-xs));
+					transform: translateX(8px);
+				}
+			}
+
+			.site-header__submenu-item--has-children > .site-header__submenu-toggle > .site-header__submenu-icon {
+				transform: rotate(90deg);
+			}
+
+			.site-header__submenu-item--has-children.is-flyout-right > .site-header__submenu-toggle > .site-header__submenu-icon {
+				transform: rotate(-90deg);
+			}
 		}
 
 		&--floating {
-			.site-header__submenu {
+			.site-header__submenu,
+			.site-header__submenu .site-header__submenu {
 				border-color: var(--yivic-header-glass-edge);
 				background: color-mix(
 					in srgb,
