@@ -25,8 +25,12 @@
     <header class="site-header site-header--sticky site-header--floating site-header--overlay site-header--menu-open">
         <div class="site-header__bar container">
             <!-- Logo -->
-            <a href="/" class="site-header__brand">
-                <img src="./public-assets/dist/img/img-yivic-logo.svg" alt="Website logo" class="site-header__logo" />
+            <a href="/" class="site-header__brand logo">
+                <img
+                        src="./public-assets/dist/img/img-yivic-logo.svg"
+                        alt="Website logo"
+                        class="logo__img"
+                />
             </a>
 
             <!-- Burger menu -->
@@ -65,7 +69,7 @@
                         <button
                                 type="button"
                                 class="site-header__submenu-toggle"
-                                aria-expanded="true"
+                                aria-expanded="false"
                                 aria-controls="site-header__submenu-news"
                                 aria-label="Mở menu con Tin tức"
                         >
@@ -86,7 +90,7 @@
 
 
                         <!-- Submenu -->
-                        <ul class="site-header__submenu" id="site-header__submenu-news">
+                        <ul class="site-header__submenu">
                             <li class="site-header__submenu-item">
                                 <a href="./" class="site-header__submenu-link">
                                     Sửa laptop

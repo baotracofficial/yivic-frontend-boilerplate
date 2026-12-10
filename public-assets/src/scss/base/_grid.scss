@@ -1,21 +1,6 @@
 @use "sass:math";
 @use "sass:map";
-
-$grid-breakpoints: (
-	sm: 576px,
-	md: 768px,
-	lg: 992px,
-	xl: 1200px,
-	xxl: 1400px,
-);
-
-$container-max-widths: (
-	sm: 540px,
-	md: 720px,
-	lg: 960px,
-	xl: 1140px,
-	xxl: 1320px,
-);
+@use "../abstracts";
 
 $grid-columns: 12 !default;
 $grid-gutter-width: 30px !default;
@@ -131,8 +116,8 @@ $gutters: (
 @include make-gutters();
 
 // Responsive: tablet and desktop.
-@each $breakpoint, $dimension in $grid-breakpoints {
-	$max-width: map.get($container-max-widths, $breakpoint);
+@each $breakpoint, $dimension in abstracts.$grid-breakpoints {
+	$max-width: map.get(abstracts.$container-max-widths, $breakpoint);
 	$infix: "-#{$breakpoint}";
 
 	@include make-media-query($dimension) {

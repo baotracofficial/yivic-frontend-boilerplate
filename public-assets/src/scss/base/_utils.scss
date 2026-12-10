@@ -1,10 +1,4 @@
-$breakpoints: (
-	sm: 576px,
-	md: 768px,
-	lg: 992px,
-	xl: 1200px,
-	xxl: 1400px,
-);
+@use "../abstracts";
 
 $display-values: block, flex, grid, none;
 
@@ -27,8 +21,8 @@ $display-values: block, flex, grid, none;
 @include make-display();
 
 // Responsive: tablet and desktop.
-@each $breakpoint, $dimension in $breakpoints {
-	@media (min-width: $dimension) {
+@each $breakpoint, $dimension in abstracts.$grid-breakpoints {
+	@include abstracts.screen-up($breakpoint) {
 		@include make-display($breakpoint);
 	}
 }
