@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 486 486" role="img" aria-label="Yivic">
+  <rect width="486" height="486" rx="94" fill="#0CA93B"/>
+  <g fill="#fff" transform="translate(-36 -33)">
+    <path d="M104 141 H193 Q207 141 217 151 L298 235 Q308 246 298 256 L258 297 Q248 307 238 297 L97 157 Q83 141 104 141Z"/>
+    <path d="M349 244 H439 Q458 244 447 259 L274 436 Q265 446 252 446 H228 Q214 446 214 432 V386 Q214 375 223 366 L334 253 Q343 244 349 244Z"/>
+  </g>
+  <g transform="translate(-36 -33)" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M339 162 L311 189 L339 216 M399 162 L428 189 L399 216 M382 149 L358 230"/>
+  </g>
+</svg>
