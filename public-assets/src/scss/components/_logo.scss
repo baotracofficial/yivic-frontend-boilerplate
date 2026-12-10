@@ -1,13 +1,23 @@
 @use "../abstracts";
 
 .logo {
-	display: flex;
+	display: inline-flex;
 	align-items: center;
-	gap: 14px;
+	gap: var(--yivic-space-sm);
+	color: inherit;
+
+	&__img {
+		display: block;
+		width: var(--yivic-logo-width);
+		max-height: calc(var(--yivic-header-height) - var(--yivic-space-md));
+		object-fit: contain;
+		object-position: left center;
+	}
 
 	&__title {
+		font-family: var(--yivic-font-heading), sans-serif;
 		font-size: 2.2rem;
-		font-weight: 700;
-		line-height: 145.455%;
+		font-weight: var(--yivic-fw-heading);
+		line-height: 1.45;
 	}
 }

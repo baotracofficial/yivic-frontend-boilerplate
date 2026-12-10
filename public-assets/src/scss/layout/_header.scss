@@ -37,23 +37,12 @@
 	}
 
 	/* ----------------------------------------------------------------------
-	   Brand & logo
+	   Brand
 	   ---------------------------------------------------------------------- */
 
 	&__brand {
-		display: inline-flex;
 		flex: none;
-		align-items: center;
-		color: inherit;
 		min-height: var(--yivic-header-height);
-	}
-
-	&__logo {
-		display: block;
-		width: var(--yivic-logo-width);
-		max-height: calc(var(--yivic-header-height) - var(--yivic-space-md));
-		object-fit: contain;
-		object-position: left center;
 	}
 
 	/* ----------------------------------------------------------------------
@@ -129,7 +118,7 @@
 
 		&-link {
 			font-size: 2rem;
-			font-weight: 500;
+			font-weight: var(--yivic-fw-medium);
 		}
 
 		&-toggle {
@@ -250,6 +239,7 @@
 		position: sticky;
 		top: var(--yivic-admin-bar);
 	}
+
 	&--floating {
 		--yivic-header-glass: color-mix(
 			in srgb,
@@ -276,24 +266,10 @@
 			margin-inline: auto;
 			padding-inline: calc(var(--_gutter-half) - 1px);
 
-			@include abstracts.screen-up(sm) {
-				max-width: calc(540px - 2 * var(--_gutter-half));
-			}
-
-			@include abstracts.screen-up(md) {
-				max-width: calc(720px - 2 * var(--_gutter-half));
-			}
-
-			@include abstracts.screen-up(lg) {
-				max-width: calc(960px - 2 * var(--_gutter-half));
-			}
-
-			@include abstracts.screen-up(xl) {
-				max-width: calc(1140px - 2 * var(--_gutter-half));
-			}
-
-			@include abstracts.screen-up(xxl) {
-				max-width: calc(1320px - 2 * var(--_gutter-half));
+			@each $breakpoint, $max-width in abstracts.$container-max-widths {
+				@include abstracts.screen-up($breakpoint) {
+					max-width: calc(#{$max-width} - 2 * var(--_gutter-half));
+				}
 			}
 
 			border: 1px solid var(--yivic-header-glass-edge);

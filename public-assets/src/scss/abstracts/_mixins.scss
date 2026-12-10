@@ -1,14 +1,9 @@
-$grid-breakpoints: (
-	sm: 576px,
-	md: 768px,
-	lg: 992px,
-	xl: 1200px,
-	xxl: 1400px,
-);
+@use "sass:map";
+@use "./breakpoints";
 
 /// Apply styles from the specified breakpoint and above.
 @mixin screen-up($key) {
-	$breakpoint: map-get($grid-breakpoints, $key);
+	$breakpoint: map.get(breakpoints.$grid-breakpoints, $key);
 
 	@if ($breakpoint) {
 		@media (min-width: $breakpoint) {
@@ -21,7 +16,7 @@ $grid-breakpoints: (
 
 /// Apply styles below the specified breakpoint.
 @mixin screen-down($key) {
-	$breakpoint: map-get($grid-breakpoints, $key);
+	$breakpoint: map.get(breakpoints.$grid-breakpoints, $key);
 
 	@if ($breakpoint) {
 		@media (max-width: ($breakpoint - 0.02px)) {
